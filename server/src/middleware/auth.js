@@ -92,7 +92,11 @@ export async function requireAuth(req, _res, next) {
       if (error.code === 'auth/id-token-revoked') {
         return next(new AppError('Session revoked. Please sign in again.', 401, 'AUTH_TOKEN_REVOKED'));
       }
-      return next(new AppError('Invalid authentication token.', 401, 'AUTH_TOKEN_INVALID'));
+      return next(
+        new AppError('Invalid authentication token.', 401, 'AUTH_TOKEN_INVALID', {
+          firebaseCode: error.code || null,
+        })
+      );
     }
 
     const db = getFirestore();
