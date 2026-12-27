@@ -13,13 +13,7 @@ services:
       - key: CLIENT_URL
         sync: false
       - key: AI_PROVIDER
-        value: openai-compatible
-      - key: AI_BASE_URL
-        sync: false
-      - key: AI_API_KEY
-        sync: false
-      - key: AI_MODEL
-        sync: false
+        value: gemini
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
