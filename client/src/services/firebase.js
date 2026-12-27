@@ -25,7 +25,9 @@ if (isFirebaseConfigured) {
   app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
-  storage = getStorage(app);
+  if (firebaseConfig.storageBucket) {
+    storage = getStorage(app);
+  }
 }
 
 export { app, auth, db, storage, firebaseConfig };
