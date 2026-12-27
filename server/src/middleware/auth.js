@@ -82,6 +82,10 @@ export async function requireAuth(req, _res, next) {
     try {
       decoded = await auth.verifyIdToken(token, true);
     } catch (error) {
+      console.error('[Auth] Firebase ID-token verification failed:', {
+        code: error.code || null,
+        message: error.message || null,
+      });
       if (error.code === 'auth/id-token-expired') {
         return next(new AppError('Session expired. Please sign in again.', 401, 'AUTH_TOKEN_EXPIRED'));
       }
