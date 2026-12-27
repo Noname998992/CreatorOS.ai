@@ -1,0 +1,18 @@
+{
+  "name": "creatoros-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CreatorOS.ai — AI-Powered Content Creator Operating System",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "test:server": "npm test --prefix server",
+    "lint:client": "npm run lint --prefix client"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
